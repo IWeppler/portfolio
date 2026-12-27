@@ -1,0 +1,105 @@
+import type { BrandKit } from "./types";
+
+// Voyya, app de pedidos para localidades del interior. Sale del repo voyya: la
+// paleta de docs/adr/0074-marca-icono-y-entrada.md, las fuentes y los textos de
+// la web publica (apps/site). Las imagenes de /brands/voyya son copias de ahi.
+
+export const voyyaKit: BrandKit = {
+  id: "voyya",
+  name: "Voyya",
+  description:
+    "Voyya: app para pedir comida, helado y las compras de todos los días a los comercios de la ciudad. Primera ciudad: Tostado, Santa Fe. Todavía no abrió: está en etapa de lanzamiento.",
+  colors: {
+    canvas: { value: "#ffffff", use: "Blanco. Fondo por defecto, para que manden las fotos y la app." },
+    cream: { value: "#f8f7f2", use: "Crema. Fondo calido alternativo." },
+    peach: { value: "#fef2e8", use: "Durazno muy claro, el fondo de la ilustracion de la entrega. Para que la escena se funda con la pieza." },
+    mint: { value: "#c4f7f1", use: "Menta. Fondos suaves y franjas." },
+    hair: { value: "#d7e6e4", use: "Lineas finas y bordes." },
+    petrol: { value: "#003c3b", use: "Petroleo. Titulos, botones y fondo de las piezas oscuras." },
+    petrolSoft: { value: "#365f5d", use: "Texto secundario sobre fondos claros." },
+    aqua: { value: "#2ad4b4", use: "Aqua, el color de la marca. Fondos enteros, franjas y recorridos. El texto encima va siempre en $petrol, nunca blanco." },
+    aquaDeep: { value: "#017a6c", use: "La cara en sombra de la flecha. Para resaltar una palabra o un dato sobre fondos claros, donde el aqua no se lee." },
+    coral: { value: "#ff592e", use: "Coral. Avisos: el punto de 'Muy pronto', un sello. Nunca texto chico ni fondo entero." },
+    white: { value: "#ffffff", use: "Texto sobre $petrol y fotos." },
+    whiteMuted: { value: "#ffffffb3", use: "Texto secundario sobre $petrol." },
+  },
+  background: "$canvas",
+  ink: "$petrol",
+  highlight: "$aquaDeep",
+  type: {
+    display: { font: "bricolage-grotesque", weight: 700, size: 148, min: 104, max: 240, lineHeight: 0.98, tracking: -0.055, color: "$petrol", use: "El gancho, 2 a 5 palabras ('Tostado, a un pedido.'). Una vez por slide." },
+    title: { font: "bricolage-grotesque", weight: 700, size: 84, min: 60, max: 104, lineHeight: 1, tracking: -0.05, color: "$petrol", use: "Titulo de los slides internos." },
+    lead: { font: "hanken-grotesk", weight: 400, size: 38, min: 32, max: 46, lineHeight: 1.35, tracking: 0, color: "$petrolSoft", use: "Bajada debajo del titulo." },
+    body: { font: "hanken-grotesk", weight: 400, size: 32, min: 28, max: 36, lineHeight: 1.45, tracking: 0, color: "$petrolSoft", use: "Texto corrido corto." },
+    status: { font: "hanken-grotesk", weight: 500, size: 30, min: 24, max: 34, lineHeight: 1.2, tracking: 0, color: "$petrol", use: "Linea chica arriba del titulo, con un punto $coral de 16px a la izquierda ('Muy pronto en Tostado')." },
+    button: { font: "bricolage-grotesque", weight: 700, size: 32, min: 26, max: 38, lineHeight: 1, tracking: -0.02, color: "$white", use: "Texto del boton (sobre rect $petrol)." },
+  },
+  layout: {
+    safeMargin: 72,
+    imageShare: { min: 0.3, max: 0.85 },
+    radii: [0, 18, 24, 36, 999],
+    notes: [
+      "Titulo arriba a la izquierda e imagen abajo o a la derecha, que puede salir por el borde.",
+      "Las escenas ilustradas van a sangre o con radio 36; las fotos de comida, con radio 18 o 24.",
+      "Boton: rect $petrol radio 24, alto 92, texto rol button centrado.",
+    ],
+  },
+  fontRules: [
+    "Bricolage Grotesque 700 para titulos y botones, con tracking bien negativo. Nunca en texto corrido.",
+    "Hanken Grotesk para todo lo que se lee: 400 en bajadas y cuerpo, 500 o 600 para destacar.",
+    "Sin mayusculas sostenidas y sin mono.",
+  ],
+  compositions: [
+    { name: "Escena", description: "Fondo $peach, status y display arriba, la ilustracion de la entrega o del mostrador abajo a sangre." },
+    { name: "Aqua", description: "Fondo $aqua entero, display en $petrol y una ilustracion de producto grande. Boton $petrol." },
+    { name: "App", description: "Fondo $canvas o $mint, title arriba y una captura de la app en un celular (device) que sale por abajo." },
+    { name: "Noche", description: "Fondo $petrol, display en $white, la flecha grande en aqua. Para anuncios y lanzamiento." },
+    { name: "Carrusel de pedido", description: "Portada con el gancho; un slide por paso (elegir, menu, pedido, seguimiento) con su captura; cierre con el CTA." },
+    { name: "Sumate", description: "Para comercios o repartidores: la escena del mostrador, un beneficio concreto por slide y el CTA a sumarse." },
+  ],
+  decoration: [
+    "La flecha del logo es el recurso propio: marca una direccion o un recorrido. No se deforma ni cambia de color.",
+    "Franjas diagonales anchas en $aqua o $mint a baja opacidad, como la de la ilustracion de la entrega.",
+    "Superficies planas: se separan por color o por una linea $hair, casi sin sombras.",
+    "Una sola familia de imagen por slide: escena ilustrada, ilustracion de producto, foto o captura. No mezclarlas.",
+    "El coral marca un solo punto por pieza.",
+  ],
+  voice: [
+    "Habla Voyya, cercana y de pueblo, a la gente de Tostado. Voseo: 'Elegí dónde pedir'.",
+    "Frases cortas y concretas: comida, helado, las compras de todos los días, directo a tu casa.",
+    "Es la app de los comercios de siempre, no la de una cadena: 'Los de siempre, ahora en Voyya.'",
+    "A comercios: el cliente les paga directo, aceptan cada pedido y el menú se los cargamos nosotros. A repartidores: ven cuánto cobran antes de aceptar y no hay turnos.",
+    "No inventar comercios adheridos, cantidad de usuarios, precios, comisiones ni tiempos de entrega.",
+  ],
+  rules: [
+    "Voyya todavía no abrió: decir 'Muy pronto en Tostado'. No poner fecha de apertura, ni 'descargá la app' o 'pedí ahora', salvo que Ignacio lo confirme en la idea.",
+    "CTA real antes de abrir: 'Te avisamos cuando abramos'. A comercios, 'Sumá tu comercio'; a repartidores, 'Quiero repartir'.",
+    "La marca se escribe Voyya. Nunca Pedilo, el nombre viejo que todavía aparece en el código.",
+    "Voyya es independiente de Comerz: no mencionar una marca en las piezas de la otra.",
+    "Las capturas muestran comercios y precios de una demo: sirven como interfaz, nunca como oferta ni como comercio adherido.",
+    "Logo arriba a la izquierda o al pie, de 200 a 300px de ancho; el oscuro sobre fondos claros y el claro solo sobre $petrol. Sobre $aqua, usar el icono: la flecha se pierde.",
+    "Caption: 2 a 4 líneas, cerrar con el CTA de la etapa.",
+  ],
+  logos: [
+    { src: "/brands/voyya/logo.png", ratio: 4.16, use: "Flecha y nombre en petroleo, sobre transparente. Para fondos claros." },
+    { src: "/brands/voyya/logo-claro.png", ratio: 4.16, use: "Flecha y nombre en blanco, sobre transparente. Para $petrol." },
+    { src: "/brands/voyya/isotipo.png", ratio: 0.96, use: "La flecha sola, sobre transparente. Firma chica o recurso grande." },
+    { src: "/brands/voyya/icono.png", ratio: 1, use: "Icono de la app: la flecha sobre petroleo, cuadrado lleno (recortarlo con radio). Va sobre cualquier fondo." },
+  ],
+  assets: [
+    { src: "/brands/voyya/entrega.webp", ratio: 1.31, use: "Ilustracion: repartidor en bici con mochila aqua entrega una bolsa de compras a una clienta en su puerta. Fondo $peach con franja aqua.", category: "illustration" },
+    { src: "/brands/voyya/mostrador.webp", ratio: 0.8, use: "Ilustracion vertical: la comerciante y el repartidor se saludan en el mostrador, con una bolsa y un mate. Pueblo de fondo.", category: "illustration" },
+    { src: "/brands/voyya/sumate.webp", ratio: 2, use: "Ilustracion apaisada: panadera en su puesto a la izquierda y repartidor en bici a la derecha. Se puede recortar por mitades (comercios / repartidores).", category: "illustration" },
+    { src: "/brands/voyya/rubros.webp", ratio: 2, use: "Grilla 2x2 de fotos de comida: pizza, helado, medialunas y hamburguesa. Recortar una por vez. Son ilustrativas, no de un comercio real.", category: "photo" },
+    { src: "/brands/voyya/ilu-comida-hamburguesa.webp", ratio: 1.03, use: "Hamburguesa y porcion de pizza, ilustracion plana.", category: "illustration", alpha: true },
+    { src: "/brands/voyya/ilu-postres.webp", ratio: 1.23, use: "Porcion de torta con frutilla y cucurucho de helado, ilustracion plana.", category: "illustration", alpha: true },
+    { src: "/brands/voyya/ilu-bebidas-vaso.webp", ratio: 1.09, use: "Lata azul y vaso de jugo con naranja, ilustracion plana.", category: "illustration", alpha: true },
+    { src: "/brands/voyya/ilu-super.webp", ratio: 0.89, use: "Canasto verde de supermercado con leche y zanahoria, ilustracion plana.", category: "illustration", alpha: true },
+    { src: "/brands/voyya/ilu-todo.webp", ratio: 0.84, use: "Bolsa roja de compras con pan, leche y verdura, ilustracion plana.", category: "illustration", alpha: true },
+    { src: "/brands/voyya/app-inicio.webp", ratio: 0.53, use: "Captura del inicio de la app: rubros, 'La cena está resuelta' y comercios.", category: "capture", demoData: true },
+    { src: "/brands/voyya/app-menu.webp", ratio: 0.49, use: "Captura del menu de una heladeria, con productos en descuento.", category: "capture", demoData: true },
+    { src: "/brands/voyya/app-carrito.webp", ratio: 0.49, use: "Captura de 'Tu pedido': envio o retiro, forma de pago y confirmar.", category: "capture", demoData: true },
+    { src: "/brands/voyya/app-confirmado.webp", ratio: 0.5, use: "Captura de '¡Pedido confirmado!' a pantalla completa, fondo verde.", category: "capture", demoData: true },
+    { src: "/brands/voyya/app-estado.webp", ratio: 2.3, use: "Recorte apaisado del seguimiento: 'Pedido confirmado', horario de llegada y los pasos.", category: "capture", demoData: true },
+  ],
+};

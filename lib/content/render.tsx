@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { FONTS, type FontKey } from "./fonts";
+import { FONTS, type FontKey, type FontWeight } from "./fonts";
 import { POST_FORMATS, type PostFormat } from "./formats";
 import { resolveColor, type BrandKit } from "./kits";
 import { resolveText, type ResolvedText } from "./layers";
@@ -36,7 +36,7 @@ import type { Content, ImageLayer, Layer, RectLayer, Slide, TextLayer } from "./
 
 const read = (...segments: string[]) => readFile(path.join(process.cwd(), ...segments));
 
-type SatoriFont = { name: string; data: Buffer; weight: 300 | 400 | 500 | 600; style: "normal" };
+type SatoriFont = { name: string; data: Buffer; weight: FontWeight; style: "normal" };
 
 const fontCache = new Map<FontKey, Promise<SatoriFont[]>>();
 
@@ -48,7 +48,7 @@ function loadFont(key: FontKey) {
       Object.entries(files).map(async ([weight, file]) => ({
         name: family,
         data: await read("assets", "fonts", "content", file),
-        weight: Number(weight) as SatoriFont["weight"],
+        weight: Number(weight) as FontWeight,
         style: "normal" as const,
       })),
     );

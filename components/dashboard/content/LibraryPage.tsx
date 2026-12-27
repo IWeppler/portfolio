@@ -35,7 +35,7 @@ const NOTE_PLACEHOLDER: Record<LibraryKind, string> = {
   recurso: "Qué se ve: POS en tablet, fondo naranja, vertical...",
 };
 
-const SCOPE_LABELS: Record<Scope, string> = { global: "Global", portfolio: "Ignacio Weppler", comerz: "Comerz" };
+const SCOPE_LABELS: Record<Scope, string> = { global: "Global", portfolio: "Ignacio Weppler", comerz: "Comerz", voyya: "Voyya" };
 
 // Las mismas listas que lib/content/library.ts (ese modulo usa sharp y no entra al cliente).
 const CATEGORY_LABELS: Record<AssetCategory, string> = {

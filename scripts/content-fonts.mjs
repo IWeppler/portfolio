@@ -4,7 +4,7 @@
  * con kerning, y eso deja un hueco irregular despues de las palabras con
  * muchos pares ("propiedades  como"). Sin kerning, medida y dibujo coinciden.
  *
- *   node scripts/content-fonts.mjs
+ *   node scripts/content-fonts.mjs [slug...]   (sin slugs, todas)
  *
  * Escribe assets/fonts/content/<familia>-<peso>.ttf. Correr de nuevo solo si
  * se suma una fuente o un peso (y actualizar lib/content/fonts.ts).
@@ -19,6 +19,8 @@ const FONTS = [
   { family: "Geist Mono", slug: "geist-mono", weights: [400, 500] },
   { family: "Inter Tight", slug: "inter-tight", weights: [400, 500, 600] },
   { family: "Bebas Neue", slug: "bebas-neue", weights: [400] },
+  { family: "Bricolage Grotesque", slug: "bricolage-grotesque", weights: [700] },
+  { family: "Hanken Grotesk", slug: "hanken-grotesk", weights: [400, 500, 600] },
 ];
 
 const DROP = new Set(["GPOS", "kern"]);
@@ -77,7 +79,10 @@ function dropTables(font) {
 
 mkdirSync(outDir, { recursive: true });
 
+const only = process.argv.slice(2);
+
 for (const { family, slug, weights } of FONTS) {
+  if (only.length > 0 && !only.includes(slug)) continue;
   for (const weight of weights) {
     const file = path.join(outDir, `${slug}-${weight}.ttf`);
     writeFileSync(file, dropTables(await downloadTtf(family, weight)));

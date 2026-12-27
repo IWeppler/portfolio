@@ -1,12 +1,14 @@
 import { comerzKit } from "./comerz";
 import { portfolioKit } from "./portfolio";
 import type { BrandKit } from "./types";
+import { voyyaKit } from "./voyya";
 
 export type { BrandKit, TypeRole } from "./types";
 
 export const BRAND_KITS = {
   portfolio: portfolioKit,
   comerz: comerzKit,
+  voyya: voyyaKit,
 } satisfies Record<string, BrandKit>;
 
 export type BrandId = keyof typeof BRAND_KITS;

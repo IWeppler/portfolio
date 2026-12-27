@@ -83,7 +83,7 @@ export async function listCatalog(brand: BrandId): Promise<Catalog> {
       note: asset.use,
       tags: [],
       ratio: asset.ratio,
-      hasAlpha: false,
+      hasAlpha: asset.alpha ?? false,
       dominantColor: null,
       demoData: asset.demoData ?? false,
     })),

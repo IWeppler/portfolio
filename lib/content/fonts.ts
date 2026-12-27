@@ -30,9 +30,19 @@ export const FONTS = {
     space: 0.16,
     files: { 400: "bebas-neue-400.ttf" },
   },
+  "bricolage-grotesque": {
+    family: "Bricolage Grotesque",
+    space: 0.23,
+    files: { 700: "bricolage-grotesque-700.ttf" },
+  },
+  "hanken-grotesk": {
+    family: "Hanken Grotesk",
+    space: 0.26,
+    files: { 400: "hanken-grotesk-400.ttf", 500: "hanken-grotesk-500.ttf", 600: "hanken-grotesk-600.ttf" },
+  },
 } as const satisfies Record<string, { family: string; space: number; files: Partial<Record<FontWeight, string>> }>;
 
-export type FontWeight = 300 | 400 | 500 | 600;
+export type FontWeight = 300 | 400 | 500 | 600 | 700;
 export type FontKey = keyof typeof FONTS;
 
 export const FONT_KEYS = Object.keys(FONTS) as [FontKey, ...FontKey[]];

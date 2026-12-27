@@ -20,6 +20,13 @@ type ContentPageProps = {
 // pieza aparece sola, sin recargar.
 const POLL_MS = 5000;
 
+const IDEA_PLACEHOLDERS: Record<BrandId, string> = {
+  portfolio:
+    "Ej: carrusel de 3 slides sobre por qué una inmobiliaria necesita fichas de propiedad rápidas, con el mockup de Terranova.",
+  comerz: "Ej: carrusel de 3 slides sobre cómo cerrar la caja del día sin planillas.",
+  voyya: "Ej: carrusel de 4 slides sobre cómo pedir helado en Tostado, del menú a la puerta de tu casa.",
+};
+
 export function ContentPage({ lang, brand }: ContentPageProps) {
   const [posts, setPosts] = useState<ContentPost[]>([]);
   const [loadedBrand, setLoadedBrand] = useState<BrandId | null>(null);
@@ -147,11 +154,7 @@ function IdeaForm({ brand, onCreated }: { brand: BrandId; onCreated: (post: Cont
         onChange={(event) => setIdea(event.target.value)}
         rows={4}
         maxLength={4000}
-        placeholder={
-          brand === "comerz"
-            ? "Ej: carrusel de 3 slides sobre cómo cerrar la caja del día sin planillas."
-            : "Ej: carrusel de 3 slides sobre por qué una inmobiliaria necesita fichas de propiedad rápidas, con el mockup de Terranova."
-        }
+        placeholder={IDEA_PLACEHOLDERS[brand]}
         className="w-full resize-y rounded-md bg-background px-4 py-3 text-sm text-foreground placeholder:text-paragraph/60 focus:outline-none focus:ring-1 focus:ring-orange/50"
       />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

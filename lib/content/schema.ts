@@ -107,7 +107,7 @@ const textLayer = z
         "Texto fijo si no hay field. Saltos de linea con \\n; [[asi]] va en el color de resaltado. Marcas: [[asi|outline]] calado, [[asi|box]] caja de seleccion con su medida, [[asi|blur]] lupa desenfocada.",
       ),
     size: z.number().min(8).max(600).optional(),
-    weight: z.union([z.literal(300), z.literal(400), z.literal(500), z.literal(600)]).optional(),
+    weight: z.union([z.literal(300), z.literal(400), z.literal(500), z.literal(600), z.literal(700)]).optional(),
     font: z.enum(FONT_KEYS).optional(),
     color: color.optional(),
     align: z.enum(["left", "center", "right"]).optional(),
